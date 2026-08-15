@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FocusForge — Personal Productivity Command Center</title>
+<meta name="description" content="A local-first productivity command center: tasks, focus sessions, streaks and analytics, forged into one dashboard.">
+<meta name="theme-color" content="#0B0E14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+<div class="ember-field" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <nav class="sidebar" aria-label="Primary">
+    <div class="brand">
+      <img src="assets/icons/icon.svg" alt="" class="brand-mark" width="28" height="28">
+      <span class="brand-name">FOCUS<em>FORGE</em></span>
+    </div>
+
+    <ul class="nav-list" role="list">
+      <li><button class="nav-item is-active" data-page="dashboard" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M3 12 12 4l9 8"/><path d="M5 10v10h14V10"/></svg><span>Dashboard</span><kbd>D</kbd></button></li>
+      <li><button class="nav-item" data-page="tasks"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="20" cy="18" r="2"/></svg><span>Tasks</span><kbd>T</kbd></button></li>
+      <li><button class="nav-item" data-page="focus"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Focus Mode</span><kbd>F</kbd></button></li>
+      <li><button class="nav-item" data-page="mission"><svg class="i" viewBox="0 0 24 24"><path d="M12 2 4 7v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-5Z"/></svg><span>Daily Mission</span></button></li>
+      <li><button class="nav-item" data-page="analytics"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><span>Analytics</span></button></li>
+      <li><button class="nav-item" data-page="calendar"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button></li>
+      <li><button class="nav-item" data-page="streaks"><svg class="i" viewBox="0 0 24 24"><path d="M12 2c3 4-1 5-1 8a4 4 0 0 0 8 0c0-2-1-3-1-3 1 4-2 5-2 5 1-6-4-7-4-10Z"/></svg><span>Streaks</span></button></li>
+      <li><button class="nav-item" data-page="review"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 12 3a7 7 0 1 0 9 9.8Z"/></svg><span>Daily Review</span></button></li>
+      <li><button class="nav-item" data-page="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>Settings</span></button></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="ghost-btn" id="btn-shortcuts" title="Keyboard shortcuts">⌘ Shortcuts</button>
+      <p class="credit">Created by <strong>Abhinaya Tripathee</strong><br>
+        <a href="https://github.com/abhinaya-codex" target="_blank" rel="noopener noreferrer">github.com/abhinaya-codex</a>
+      </p>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main-col">
+
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="btn-menu" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="topbar-clock">
+        <span id="clock-time">--:--</span>
+        <span id="clock-date" class="muted">—</span>
+      </div>
+
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="global-search" placeholder="Search tasks…" aria-label="Search tasks">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-theme" aria-label="Toggle theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" id="theme-icon"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.5A7 7 0 0 1 12 3Z"/></svg>
+        </button>
+        <button class="btn-primary" id="btn-new-task">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New Task
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- QUICK CAPTURE -->
+      <section class="quick-capture" aria-label="Quick capture">
+        <svg viewBox="0 0 24 24" class="qc-icon"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6Z"/></svg>
+        <input type="text" id="quick-capture-input" placeholder="Quick capture — “Finish physics chapter by 9 PM”" autocomplete="off">
+        <button class="btn-ghost-accent" id="quick-capture-submit">Add</button>
+      </section>
+
+      <!-- ============ PAGE: DASHBOARD ============ -->
+      <section class="page is-active" data-page="dashboard" aria-labelledby="dashboard-h">
+        <div class="page-head">
+          <h1 id="dashboard-h">Command Center</h1>
+          <p class="muted">What do I need to do? What should I do first? Am I actually becoming more productive?</p>
+        </div>
+
+        <div class="stat-grid" id="stat-grid">
+          <!-- stat cards injected -->
+        </div>
+
+        <div class="dash-grid">
+          <article class="card focus-engine-card">
+            <header class="card-head"><h2>⚡ Your Next Move</h2><span class="tag">Focus Engine</span></header>
+            <div id="focus-engine-panel"></div>
+          </article>
+
+          <article class="card">
+            <header class="card-head"><h2>🎯 Today's Mission</h2><button class="link-btn" data-page="mission">Edit</button></header>
+            <div id="mission-mini"></div>
+          </article>
+
+          <article class="card">
+            <header class="card-head"><h2>🚨 Deadline Radar</h2><button class="link-btn" data-page="tasks">View all</button></header>
+            <div id="deadline-radar"></div>
+          </article>
+
+          <article class="card">
+            <header class="card-head"><h2>🔥 Streak</h2><button class="link-btn" data-page="streaks">Details</button></header>
+            <div id="streak-mini"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PAGE: TASKS ============ -->
+      <section class="page" data-page="tasks" aria-labelledby="tasks-h">
+        <div class="page-head">
+          <h1 id="tasks-h">Tasks</h1>
+          <p class="muted">Every task lives here. Filter, sort, and forge your list.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="chip-row" id="filter-chips" role="tablist" aria-label="Filter tasks">
+            <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="chip" data-filter="today" role="tab" aria-selected="false">Today</button>
+            <button class="chip" data-filter="upcoming" role="tab" aria-selected="false">Upcoming</button>
+            <button class="chip" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+            <button class="chip" data-filter="overdue" role="tab" aria-selected="false">Overdue</button>
+            <button class="chip" data-filter="high" role="tab" aria-selected="false">High Priority</button>
+          </div>
+          <label class="select-wrap">
+            <span class="sr-only">Sort by</span>
+            <select id="sort-select">
+              <option value="priority">Sort: Priority</option>
+              <option value="deadline">Sort: Deadline</option>
+              <option value="duration">Sort: Duration</option>
+              <option value="recent">Sort: Recently added</option>
+            </select>
+          </label>
+        </div>
+
+        <ul class="task-list" id="task-list" role="list"></ul>
+        <div class="empty-state" id="tasks-empty" hidden>
+          <p>No tasks match this view.</p>
+          <button class="btn-primary" id="tasks-empty-add">Create your first task</button>
+        </div>
+      </section>
+
+      <!-- ============ PAGE: FOCUS MODE ============ -->
+      <section class="page" data-page="focus" aria-labelledby="focus-h">
+        <div class="focus-mode" id="focus-mode-root">
+          <div class="focus-idle" id="focus-idle">
+            <div class="page-head">
+              <h1 id="focus-h">Focus Mode</h1>
+              <p class="muted">Pick a task, forge in on it, track the burn.</p>
+            </div>
+            <div class="focus-setup card">
+              <label for="focus-task-select">Task</label>
+              <select id="focus-task-select"></select>
+
+              <div class="timer-mode-row" role="tablist" aria-label="Timer mode">
+                <button class="chip is-active" data-timer-mode="pomodoro" role="tab" aria-selected="true">Pomodoro</button>
+                <button class="chip" data-timer-mode="short" role="tab" aria-selected="false">Short Break</button>
+                <button class="chip" data-timer-mode="long" role="tab" aria-selected="false">Long Break</button>
+                <button class="chip" data-timer-mode="custom" role="tab" aria-selected="false">Custom</button>
+              </div>
+              <div class="custom-minutes-row" id="custom-minutes-row" hidden>
+                <label for="custom-minutes">Minutes</label>
+                <input type="number" id="custom-minutes" min="1" max="240" value="25">
+              </div>
+
+              <button class="btn-primary btn-lg" id="btn-start-focus">Start Focus Session →</button>
+            </div>
+          </div>
+
+          <div class="focus-active" id="focus-active" hidden>
+            <p class="focus-task-label" id="focus-task-label">Task</p>
+            <div class="timer-ring-wrap">
+              <svg viewBox="0 0 220 220" class="timer-ring">
+                <circle cx="110" cy="110" r="98" class="ring-track"/>
+                <circle cx="110" cy="110" r="98" class="ring-progress" id="ring-progress"/>
+              </svg>
+              <div class="timer-display" id="timer-display">25:00</div>
+            </div>
+            <p class="muted" id="focus-phase-label">Focus session</p>
+            <div class="focus-controls">
+              <button class="icon-btn lg" id="btn-timer-toggle" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+              <button class="icon-btn lg" id="btn-timer-reset" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6.7"/><path d="M3 4v6h6"/></svg></button>
+              <button class="btn-ghost-accent" id="btn-finish-task">Finish Task ✓</button>
+              <button class="ghost-btn" id="btn-exit-focus">Exit Focus Mode</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE: DAILY MISSION ============ -->
+      <section class="page" data-page="mission" aria-labelledby="mission-h">
+        <div class="page-head">
+          <h1 id="mission-h">Today's Mission</h1>
+          <p class="muted">Choose the 3 tasks that matter most today.</p>
+        </div>
+        <div class="card mission-progress-card">
+          <div class="mission-progress-text"><span id="mission-progress-count">0 / 0</span> completed</div>
+          <div class="progress-track"><div class="progress-fill" id="mission-progress-fill"></div></div>
+        </div>
+        <ol class="mission-list" id="mission-list"></ol>
+        <button class="btn-ghost-accent" id="btn-add-mission">+ Add to mission</button>
+      </section>
+
+      <!-- ============ PAGE: ANALYTICS ============ -->
+      <section class="page" data-page="analytics" aria-labelledby="analytics-h">
+        <div class="page-head">
+          <h1 id="analytics-h">Productivity Analytics</h1>
+          <p class="muted">Patterns in how — and when — you get things done.</p>
+        </div>
+        <div class="stat-grid" id="analytics-stat-grid"></div>
+        <div class="dash-grid">
+          <article class="card span-2">
+            <header class="card-head"><h2>Tasks completed — last 7 days</h2></header>
+            <svg viewBox="0 0 560 200" class="chart" id="chart-weekly" preserveAspectRatio="none"></svg>
+          </article>
+          <article class="card">
+            <header class="card-head"><h2>By category</h2></header>
+            <svg viewBox="0 0 200 200" class="chart" id="chart-category"></svg>
+            <ul class="legend" id="chart-category-legend"></ul>
+          </article>
+          <article class="card">
+            <header class="card-head"><h2>Most productive day</h2></header>
+            <div id="best-day-panel" class="big-stat"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PAGE: CALENDAR ============ -->
+      <section class="page" data-page="calendar" aria-labelledby="calendar-h">
+        <div class="page-head">
+          <h1 id="calendar-h">Calendar</h1>
+          <p class="muted">Deadlines at a glance.</p>
+        </div>
+        <div class="calendar-toolbar">
+          <button class="icon-btn" id="cal-prev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <h2 id="cal-month-label">Month</h2>
+          <button class="icon-btn" id="cal-next" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </section>
+
+      <!-- ============ PAGE: STREAKS ============ -->
+      <section class="page" data-page="streaks" aria-labelledby="streaks-h">
+        <div class="page-head">
+          <h1 id="streaks-h">Streaks</h1>
+          <p class="muted">Consistency, visualized.</p>
+        </div>
+        <div class="stat-grid" id="streak-stat-grid"></div>
+        <article class="card">
+          <header class="card-head"><h2>Last 12 weeks</h2></header>
+          <div class="streak-heatmap" id="streak-heatmap"></div>
+        </article>
+      </section>
+
+      <!-- ============ PAGE: DAILY REVIEW ============ -->
+      <section class="page" data-page="review" aria-labelledby="review-h">
+        <div class="page-head">
+          <h1 id="review-h">Daily Review</h1>
+          <p class="muted">Close the loop on today, and set up tomorrow.</p>
+        </div>
+        <div class="dash-grid">
+          <article class="card span-2" id="review-summary"></article>
+          <article class="card">
+            <header class="card-head"><h2>Tomorrow's Plan</h2></header>
+            <p class="muted small">Unfinished tasks can be rolled into tomorrow.</p>
+            <ul class="task-list compact" id="review-unfinished"></ul>
+            <button class="btn-primary" id="btn-roll-tomorrow" style="margin-top:12px;">Move all to tomorrow</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PAGE: SETTINGS ============ -->
+      <section class="page" data-page="settings" aria-labelledby="settings-h">
+        <div class="page-head">
+          <h1 id="settings-h">Settings</h1>
+          <p class="muted">Your tasks stay on your device. Always.</p>
+        </div>
+
+        <div class="settings-grid">
+          <article class="card">
+            <h2>Appearance</h2>
+            <div class="field-row">
+              <label for="setting-theme">Theme</label>
+              <select id="setting-theme">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+              </select>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Focus timing</h2>
+            <div class="field-row">
+              <label for="setting-focus-duration">Default focus (min)</label>
+              <input type="number" id="setting-focus-duration" min="5" max="180" value="25">
+            </div>
+            <div class="field-row">
+              <label for="setting-short-break">Short break (min)</label>
+              <input type="number" id="setting-short-break" min="1" max="60" value="5">
+            </div>
+            <div class="field-row">
+              <label for="setting-long-break">Long break (min)</label>
+              <input type="number" id="setting-long-break" min="1" max="90" value="15">
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Goals</h2>
+            <div class="field-row">
+              <label for="setting-daily-goal">Daily task goal</label>
+              <input type="number" id="setting-daily-goal" min="1" max="50" value="5">
+            </div>
+            <div class="field-row">
+              <label for="setting-focus-goal">Daily focus goal (min)</label>
+              <input type="number" id="setting-focus-goal" min="10" max="600" value="120">
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Notifications</h2>
+            <div class="field-row">
+              <label for="setting-notifications">Enable reminders</label>
+              <input type="checkbox" id="setting-notifications">
+            </div>
+            <p class="muted small" id="notification-status">Browser permission not requested yet.</p>
+          </article>
+
+          <article class="card">
+            <h2>Categories</h2>
+            <ul class="tag-list" id="category-list"></ul>
+            <div class="field-row">
+              <input type="text" id="new-category-input" placeholder="New category name">
+              <button class="btn-ghost-accent" id="btn-add-category">Add</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Your data</h2>
+            <p class="muted small">Your tasks stay on your device. FocusForge collects nothing and talks to no server.</p>
+            <div class="btn-row">
+              <button class="btn-secondary" id="btn-export">Export data (.json)</button>
+              <label class="btn-secondary file-btn">Import data
+                <input type="file" id="btn-import" accept="application/json" hidden>
+              </label>
+              <button class="btn-danger" id="btn-clear-data">Clear all data</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Keyboard shortcuts</h2>
+            <dl class="shortcut-list">
+              <div><dt>N</dt><dd>New task</dd></div>
+              <div><dt>F</dt><dd>Focus Mode</dd></div>
+              <div><dt>D</dt><dd>Dashboard</dd></div>
+              <div><dt>T</dt><dd>Tasks</dd></div>
+              <div><dt>Esc</dt><dd>Close modal</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ TASK MODAL ============ -->
+<div class="modal-backdrop" id="task-modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <header class="modal-head">
+      <h2 id="task-modal-title">New Task</h2>
+      <button class="icon-btn" id="task-modal-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <form id="task-form">
+      <input type="hidden" id="task-id">
+      <div class="field-row">
+        <label for="task-title">Title</label>
+        <input type="text" id="task-title" required maxlength="140" placeholder="e.g. Finish physics chapter">
+      </div>
+      <div class="field-row two-col">
+        <div>
+          <label for="task-category">Category</label>
+          <select id="task-category"></select>
+        </div>
+        <div>
+          <label for="task-priority">Priority</label>
+          <select id="task-priority">
+            <option value="critical">🔴 Critical</option>
+            <option value="important" selected>🟠 Important</option>
+            <option value="normal">🟢 Normal</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row two-col">
+        <div>
+          <label for="task-deadline">Deadline</label>
+          <input type="datetime-local" id="task-deadline">
+        </div>
+        <div>
+          <label for="task-duration">Estimated duration (min)</label>
+          <input type="number" id="task-duration" min="5" max="600" value="30">
+        </div>
+      </div>
+      <div class="field-row">
+        <label for="task-notes">Notes</label>
+        <textarea id="task-notes" rows="2" maxlength="500" placeholder="Optional notes…"></textarea>
+      </div>
+      <div class="field-row">
+        <label>Subtasks</label>
+        <ul class="subtask-list" id="subtask-list"></ul>
+        <div class="btn-row">
+          <input type="text" id="subtask-input" placeholder="Add a subtask and press Enter">
+        </div>
+      </div>
+      <div class="field-row">
+        <label class="checkbox-row"><input type="checkbox" id="task-mission"> Add to Today's Mission</label>
+      </div>
+      <footer class="modal-foot">
+        <button type="button" class="btn-danger" id="task-delete" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="ghost-btn" id="task-cancel">Cancel</button>
+        <button type="submit" class="btn-primary">Save Task</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="modal-backdrop" id="confirm-modal-backdrop" hidden>
+  <div class="modal small" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <header class="modal-head">
+      <h2 id="confirm-title">Are you sure?</h2>
+    </header>
+    <p id="confirm-body" class="muted"></p>
+    <footer class="modal-foot">
+      <span class="spacer"></span>
+      <button type="button" class="ghost-btn" id="confirm-cancel">Cancel</button>
+      <button type="button" class="btn-danger" id="confirm-ok">Confirm</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ SHORTCUTS MODAL ============ -->
+<div class="modal-backdrop" id="shortcuts-modal-backdrop" hidden>
+  <div class="modal small" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <header class="modal-head">
+      <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+      <button class="icon-btn" id="shortcuts-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <dl class="shortcut-list">
+      <div><dt>N</dt><dd>New task</dd></div>
+      <div><dt>F</dt><dd>Focus Mode</dd></div>
+      <div><dt>D</dt><dd>Dashboard</dd></div>
+      <div><dt>T</dt><dd>Tasks</dd></div>
+      <div><dt>Esc</dt><dd>Close modal</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/focus-engine.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
